@@ -1,0 +1,7 @@
+{
+    "require": {
+        "lbuchs/webauthn": "^2.2",
+        "spomky-labs/otphp": "^11.6",
+        "endroid/qr-code": "^5.0"
+    }
+}

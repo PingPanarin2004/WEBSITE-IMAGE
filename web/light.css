@@ -1,0 +1,40 @@
+:root[data-theme=light]{color-scheme:light;--ink:#172343;--muted:#536584;--line:#dce3f1;--accent:#5346c2;--panel:#fff}
+[data-theme=light] body,[data-theme=light] #dashboard{background:#f2f5fc;color:var(--ink)}
+[data-theme=light] :is(header,.db-top,.rail,.db-box,.metrics button,.db-pop,.photo-card,.photo-modal,.setting-dialog,.db-dialog,dialog,#panel,#feed,#stats,.policy aside,.content,#welcome li,.upload-bottom){background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 4px 20px #42568309}
+[data-theme=light] :is(nav,.brand,.db-heading h1,.profile-info h2,.histories li,.metrics button>div:first-of-type,#panel label,.db-search input,.library label,.upload-page label,.crumbs button:last-child,.account-strip,#demo,.db-dialog h2){color:var(--ink)}
+[data-theme=light] :is(.db-heading,p,.topic p,.checks,.db-note,.db-row time,.db-row small,.rail button,.rail-title,.db-pop button,.db-pop a,.legend,.profile-email,.profile-stats small,.event-body time,.event-body small,.export-hint,.settings small,.segmented button,.tree button,.result-total,.upload-hint,.identity,.join,.divider,.sample,.policy aside button,#stats small,#feed small,footer,.who,.model-notes){color:var(--muted)}
+[data-theme=light] :is(.back,.clear,.export-hint a,.more,.source,.secondary,.settings summary,.settings .outlined,.setting-actions button:not(.primary),.crumbs button,.download-original,.current-folder,#panel a,#reveal,.profile-info span,.db-note a,.queue-group h3,#clear-queue){color:var(--accent)}
+[data-theme=light] :is(.db-search,.segmented,.methods,.sample,.google,#demo,.pill,.dropzone,.actions a:not(.primary),.controls button,.tree button[aria-pressed=true],.tree button:hover,.db-pop button:hover,.rail button:hover,.rail button[aria-current],.legend:hover,.policy aside button:hover,.avatar,.tile,.step-icon,.file-tag,.line-note,.notice,.profile-info span){background:#edf0ff;color:#4439a1;border-color:#cfd6fa}
+[data-theme=light] :is(.db-row,.histories li,.pref-row,#mfa-row,details#change-password,.profile-stats>div+div,.topic,.queue-row,.rail-title,#files>div,#stats>div+div){border-color:var(--line)}
+[data-theme=light] :is(.settings input:not([type=checkbox]),#panel input,.history-head select,.upload-page input,.upload-page select,.library input:not([type=checkbox]),.library select,#photo-edit input,#photo-edit select,#choose-folder){background:#f6f8fe;color:var(--ink);border-color:#c8d2e7;color-scheme:light}
+[data-theme=light] :is(.primary,#panel a.primary,.monogram){color:white}
+[data-theme=light] .ring>div{background:white}
+[data-theme=light] :is(.settings .here,.histories .passed,.settings [role=status]:not(:empty),.upload-state:not(:empty),.library-note,.step,output,.seal){color:#087457}
+[data-theme=light] :is(#danger h2,#danger svg,.danger-btn,.histories .failed,.settings [role=status].bad,#delete-photo,#register small,#panel [role=alert]:not(:empty),.file-info small,.selection-warning:not(:empty)){color:#b12744}
+[data-theme=light] nav.open :is(.login,.info){background:white}
+[data-theme=light] .methods button[aria-pressed=false]{color:#545b81}
+[data-theme=light] .model-box,[data-theme=light] .floor-panel{color:#eaf0ff}
+[data-theme=light] :is(.visual,#welcome,#missing){background:radial-gradient(ellipse,#b7baff4a,transparent 70%)}
+[data-theme=light] :is(.db-pop a:hover,.controls button[aria-pressed=true],.segmented button[aria-pressed=true]){background:#5346c2;color:white}
+[data-theme=light] .db-search input::placeholder{color:#657495}
+[data-theme=light] .checks a:hover,[data-theme=light] .brand:hover{color:var(--accent)}
+[data-theme=light] .photo-card small{color:var(--muted)}
+[data-theme=light] .buildings .floor-head a{color:#b6adff}
+[data-theme=light] #dashboard .segmented button[aria-pressed=true],
+[data-theme=light] #panel .methods button[aria-pressed=true],
+[data-theme=light] #dashboard .db-upload,
+[data-theme=light] #dashboard .primary,
+[data-theme=light] #dashboard .monogram{color:#fff}
+[data-theme=light] #panel .methods button[aria-pressed=true]{background:#5041bd}
+[data-theme=light] #dashboard .rail button[aria-current]{color:#4536a1}
+[data-theme=light] .settings .here{color:#075c47;background:#d6f7eb}
+[data-theme=light] #dashboard .settings [role=status].bad{color:#a61b36}
+[data-theme=light] #dashboard .settings [role=status]:not(.bad){color:#087457}
+[data-theme=light] .settings #danger{background:#fff8f9;border-color:#ebbdc6}
+[data-theme=light] .photo-modal .large-photo,[data-theme=light] .thumb{background:#e4eafb;color:#364362}
+[data-theme=light] #dashboard .photo-card .file-tag{background:#f7f8ff;color:#35388c}
+[data-theme=light] #dashboard .photo-card .file-tag[data-category=review]{color:#8b4809}
+[data-theme=light] .checks,[data-theme=light] .checks a,[data-theme=light] .checks svg{color:#18664f}
+[data-theme=light] #panel .sample button{background:#dcdffd;color:#313974}
+[data-theme=light] #welcome .account-strip,[data-theme=light] #welcome li span{color:#47587b}
+[data-theme=light] #welcome bdi{color:#6350ce}

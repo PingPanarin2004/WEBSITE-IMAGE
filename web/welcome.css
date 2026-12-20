@@ -1,0 +1,39 @@
+.in-app nav :is(.info,.login,.primary,#menu){display:none}
+.in-app #lang{border:0;padding:0}
+#welcome,#missing{text-align:center;min-height:calc(100svh - 184px);background:radial-gradient(ellipse at 50% 32%,#463ba62b,transparent 68%);padding:28px 0 56px}
+#welcome{max-width:1060px}
+#missing{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#welcome h1,#missing h1{font-size:clamp(30px,4vw,51px);line-height:1.42;margin:18px auto 8px;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+#welcome bdi{color:#ab99ff}
+#welcome p,#missing p{margin:0 auto 28px;max-width:620px;line-height:1.7;font-size:17px;overflow-wrap:anywhere}
+.lost{font:bold clamp(114px,14vw,188px)/1 Arial;color:#9e95ff;display:flex;align-items:center;filter:drop-shadow(0 12px 32px #7261ff38)}
+.lost svg{width:.86em;height:.86em;stroke:none;margin:0 .03em}
+.account-strip,.welcome-actions{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.account-strip{color:#c4cbe3;font-size:14px;margin-bottom:38px}
+.account-strip button{flex:none;border:1px solid #ffffff24;border-radius:10px;padding:7px 15px}
+.who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.who:before{content:'';display:inline-block;background:#65e7bc;width:8px;height:8px;border-radius:50%;margin:0 9px 1px 0}
+#welcome ol{padding:0;margin:38px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;text-align:left}
+#welcome li{position:relative;background:linear-gradient(140deg,#1b2544,#11182b);border:1px solid #a3b1ff30;border-radius:21px;padding:26px}
+#welcome li span{position:absolute;right:24px;top:26px;color:#8591b7;font:600 18px monospace}
+.step-icon{color:#9eafff;background:#777bff26;display:grid;place-items:center;width:50px;height:50px;border-radius:15px}
+.step-icon svg{width:26px;height:26px}
+#welcome li:nth-child(2) .step-icon{color:#bf9bff;background:#ac73ff21}
+#welcome li:last-child .step-icon{color:#69e6c4;background:#54efba19}
+#welcome h2{margin:20px 0 8px;font-size:21px}
+#welcome li p{margin:0;font-size:16px}
+.welcome-actions{justify-content:center}
+#skip{padding:12px 24px;color:#c3cce3}
+#welcome [role=alert]{color:#ffadbe;margin-top:16px}
+#welcome .seal{margin-top:12vh;display:grid;place-items:center;height:60px}
+@media(max-width:800px){
+  #welcome ol{grid-template-columns:1fr;gap:12px;margin:24px auto}
+  #welcome li{padding:18px 16px 18px 72px}
+  #welcome li span{top:20px;right:16px;font-size:15px}
+  #welcome h2{margin:0 26px 5px 0;font-size:18px}
+  .step-icon{position:absolute;left:16px;top:17px;width:41px;height:41px}
+  .step-icon svg{width:22px;height:22px}
+  #welcome li p,#welcome p,#missing p{font-size:15px}
+  .account-strip{margin-bottom:24px}
+  #welcome{padding-top:16px}
+}

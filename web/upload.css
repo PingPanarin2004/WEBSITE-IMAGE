@@ -1,0 +1,65 @@
+.upload-page{max-width:1280px}
+.upload-fields{border:0;margin:0;padding:0;min-width:0}
+.upload-page .defaults{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.upload-page label{display:block;margin:0 0 7px;padding:0;font-size:15px;color:#e0e7ff;background:none}
+.upload-page input,.upload-page select{display:block;width:100%;min-width:0;padding:11px 14px;color:#eef1ff;font:inherit;font-size:14px;border:1px solid #9baef033;background:#0d1426;border-radius:10px;color-scheme:dark}
+.upload-page input::placeholder{color:#8290aa}
+.upload-page :is(input,select):focus{outline:2px solid #9682fc}
+.upload-page input[aria-invalid=true]{border-color:#fbad64}
+.upload-hint{font-size:13px;color:#a2b2cf;margin:9px 0 18px}
+.dropzone{padding:29px 12px;text-align:center;border:2px dashed #777ce086;background:radial-gradient(ellipse at top,#7070ff1c,transparent),#121a32;border-radius:16px}
+.dropzone.over{background:#262c52;border-color:#a799ff}
+.upload-symbol{display:grid;place-items:center;color:#bbb7ff;background:#8182fd24;width:56px;height:56px;border-radius:17px;margin:0 auto 12px}
+.upload-symbol svg{width:28px;height:28px}
+.dropzone h2{font-size:22px}
+.dropzone .upload-hint{margin:4px 0 18px}
+.pick-actions,.queue-header,.upload-bottom,.queue-group h3,.upload-state{display:flex;align-items:center;gap:12px}
+.pick-actions{justify-content:center;flex-wrap:wrap}
+.pick-actions button,.upload-bottom button{font-size:15px;padding:11px 20px}
+#choose-folder{border:1px solid #a7b6dd45;border-radius:12px;color:#dbe0ff;background:#1b243e}
+.queue-header,.upload-bottom{justify-content:space-between}
+.queue-header{margin:24px 0 14px}
+.queue-header h2{font-size:19px;margin:0}
+#clear-queue,.upload-state button{color:#bfbbff;font-size:14px}
+.queue-group{padding:0 20px;margin-bottom:14px}
+.queue-group h3{color:#ccc9ff;overflow-wrap:anywhere;font-size:15px;font-weight:600;margin:0;padding:16px 0}
+.queue-row{display:grid;grid-template-columns:56px minmax(110px,1.6fr) 102px minmax(130px,1.25fr) minmax(85px,.7fr) 28px;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #ffffff14}
+.queue-row input,.queue-row select{padding:10px 8px;font-size:13px}
+.preview{width:56px;height:56px;border-radius:10px;overflow:hidden;background:#263252;display:grid;place-items:center;font-size:12px}
+.preview img{width:100%;height:100%;object-fit:cover}
+.file-info{min-width:0}
+.filename{overflow-wrap:anywhere;font-size:14px;margin-bottom:4px}
+.file-tag{font-size:12px;color:#85deca;background:#56ffd413;padding:2px 8px;border-radius:6px}
+.file-tag[data-category=Graphic]{color:#81baff;background:#558fff20}
+.file-tag[data-category=IVIVA]{color:#beb2ff;background:#a488ff20}
+.file-info small{font-size:12px;color:#ffb675}
+.remove-file{font-size:24px;color:#b9c3de}
+.remove-file:hover{color:#ff8e95}
+.upload-bottom{padding:14px 18px;background:#18223bf7;border:1px solid #ffffff1f;border-radius:16px;box-shadow:0 8px 32px #0003;font-size:14px}
+.upload-page button:disabled{opacity:.5;cursor:default}
+.selection-warning:not(:empty),.upload-state:not(:empty){padding:14px 0;overflow-wrap:anywhere;color:#ffba86}
+.upload-state:not(:empty){color:#8ee3ce;flex-wrap:wrap}
+.queue-groups:empty::after{display:block;text-align:center;color:#97a6c4;padding:22px;border:1px solid #ffffff14;border-radius:14px;content:'ยังไม่มีรูปในคิว'}
+:lang(en) .queue-groups:empty::after{content:'No photos in the queue'}
+@media(max-width:1100px){
+.queue-row{grid-template-columns:54px 1fr 1fr 32px;gap:10px}
+.file-info{grid-column:2/4}
+.remove-file{grid-column:4;grid-row:1}
+.queue-row select{grid-column:1/3}
+.queue-row .item-code{grid-column:3/5}
+.queue-row .item-point{grid-column:1/-1}
+}
+@media(max-width:600px){
+.upload-page .defaults{grid-template-columns:1fr;gap:12px}
+.upload-source{padding:14px}
+.dropzone{padding:20px 8px}
+.pick-actions{gap:7px}
+.pick-actions button,.upload-bottom button{padding:10px 12px;font-size:13px;flex:none}
+.queue-group{padding:0 13px}
+.queue-header h2{font-size:16px}
+.upload-bottom{padding:11px;font-size:13px}
+.queue-row{grid-template-columns:52px 44px minmax(0,1fr) 25px;gap:8px}
+.queue-row .preview{width:52px;height:52px}
+.queue-row input,.queue-row select{font-size:13px}
+.upload-page .db-heading{margin-bottom:14px}
+}

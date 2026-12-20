@@ -1,0 +1,74 @@
+#signin{display:grid;grid-template-columns:1fr minmax(400px,460px);align-items:center;gap:6%;min-height:calc(100vh - 180px);padding:44px 3%}
+.skyline{position:relative;text-align:center;min-width:0}
+#login-city{position:relative;aspect-ratio:1.12;background:radial-gradient(ellipse,#37378990,transparent 70%);filter:blur(2.3px)}
+.slogan{font-size:clamp(23px,2.1vw,34px);font-weight:700;text-wrap:balance;max-width:440px;margin:-5% auto 0;position:relative;line-height:1.5}
+#panel{padding:34px 38px;background:linear-gradient(140deg,#1a2340,#101729 75%);border:1px solid #c2caff29;box-shadow:0 22px 60px #03061666;border-radius:26px;position:relative;text-align:center;min-width:0}
+#panel[aria-busy]{pointer-events:none;opacity:.82}
+#panel h1{font-size:32px;line-height:1.45;margin:0 0 22px;letter-spacing:-.025em}
+.methods,.row,.divider{display:flex;align-items:center}
+.methods{padding:5px;border-radius:13px;background:#0a1022;margin-bottom:24px}
+.methods button{flex:1;padding:10px 0;border-radius:10px;color:#acb6d2;font-size:14px}
+.methods button:last-child{flex:1.36}
+.methods [aria-pressed=true]{background:#343664;color:#e6e6ff;box-shadow:inset 0 0 0 1px #a89aff45}
+#panel form{text-align:left}
+#panel label{display:block;color:#e4e8ff;font-size:15px;cursor:pointer;background:none;padding:0;margin:0;font-weight:550}
+.row{justify-content:space-between;margin-top:18px;gap:10px}
+#panel a,.secondary,#reveal{color:#b7adff;font-size:14px}
+#panel input,.google{border:1px solid #a9b8ed36;background:#0d1427;padding:13px 15px;border-radius:12px;width:100%;color:white;font:inherit;margin-top:7px}
+#panel input:focus{outline:2px solid #9187ff;outline-offset:1px}
+#panel input::placeholder{color:#818eac}
+.secret{position:relative}
+#password{padding-right:70px}
+#reveal{position:absolute;right:15px;top:7px;bottom:0}
+#panel .primary{width:100%;padding:14px;margin-top:22px}
+#panel [role=alert]:not(:empty){color:#ff9eaf;font-size:14px;margin-top:12px}
+.sample{border:1px solid #98acff24;background:#8a97ff0a;border-radius:14px;padding:14px;margin:20px 0;font-size:14px;color:#c2cbe8}
+.sample .row{margin-top:10px}
+.sample button{padding:7px 10px;background:#293459;border-radius:9px;flex:1;color:#e2e6ff}
+.join,.divider,.identity{color:#adb8d4;font-size:14px}
+.join,.secondary{margin-top:20px}
+.google b{margin:0;color:#95bfff;font-size:20px}
+.divider{margin:17px 0;gap:10px}
+.divider:before,.divider:after{content:'';height:1px;flex:1;background:#ffffff1f}
+.step,output,.seal{color:#6beac0}
+output,#panel #otp{display:block;letter-spacing:.26em;text-align:center;font-size:24px;font-weight:700}
+output{margin-top:6px}
+.seal{margin:10px auto 16px;width:60px;border-radius:50%;line-height:60px;background:#65e7bc16;font-size:30px}
+@media(max-width:920px){
+#signin{display:block;position:relative;padding:36px 0 118px;min-height:0}
+.skyline{position:absolute;inset:0;pointer-events:none}
+#login-city{opacity:.55;margin:auto;max-width:570px}
+.slogan{position:absolute;bottom:24px;left:0;right:0;font-size:19px;max-width:340px}
+#panel{max-width:450px;margin:auto}
+}
+@media(max-width:500px){
+#signin{padding-top:20px}
+#panel{padding:24px 18px;border-radius:19px}
+#panel h1{font-size:28px;margin-bottom:14px}
+.methods button{font-size:13px}
+.methods{margin-bottom:16px}
+#panel .primary{margin-top:18px}
+.sample,.join{margin-top:16px}
+}
+#signin[data-page=signup]{padding-block:24px}
+#signin[data-page=signup] #panel{padding-block:24px}
+#signin[data-page=signup] h1{margin-bottom:10px}
+#register .names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#register .entry{min-width:0;margin-top:10px}
+#register input{padding:10px 12px;margin-top:4px}
+#register small{color:#ff9cab;font-size:13px}
+#register [aria-invalid=true]{border-color:#fb7185}
+#register .strength,#register .agree{display:flex;align-items:center;gap:10px;margin-top:8px}
+#register .strength small,#register details{color:#bac6df;font-size:13px}
+#register meter{flex:1;min-width:0;accent-color:#61dcb2}
+#register details{margin-top:14px}
+#register summary{cursor:pointer;color:#c4baff}
+#register #agree{width:17px;height:17px;flex:none;margin:0;accent-color:#7768ed}
+#register .agree label{font-size:14px}
+#register button:disabled{opacity:.6}
+#recovery label{margin-top:16px}
+#recovery button:disabled{opacity:.6}
+#reset-code{letter-spacing:.32em;text-align:center}
+#panel .delivery{color:#71e6c5;font-size:15px;margin-top:8px;overflow-wrap:anywhere;user-select:all}
+#panel .identity{overflow-wrap:anywhere}
+#signin[data-page=forgot] #panel h1{margin:6px 0 12px}

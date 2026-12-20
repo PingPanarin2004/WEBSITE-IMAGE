@@ -1,0 +1,104 @@
+#dashboard{width:100%;min-height:100svh;display:grid;grid-template-columns:240px minmax(0,1fr);color:#eef2ff}
+.db-loading{grid-column:1/-1;text-align:center;margin:20vh auto}
+.rail,.db-top{background:#10172a;border:1px solid #ffffff0f}
+.rail{position:sticky;top:0;height:100svh;overflow:auto;display:flex;flex-direction:column;padding:0 16px 20px;gap:5px}
+.rail .brand{padding:21px 10px 35px;font-size:23px}
+.rail .brand svg{width:36px;height:36px}
+.rail button,.db-pop button,.db-pop a{justify-content:start;width:100%;padding:12px 15px;color:#a8b5ce;gap:14px;border-radius:11px;font-size:15px;text-align:left}
+.rail button:hover,.db-pop button:hover,.db-pop a:hover,.legend:hover{background:#ffffff09;color:white}
+.rail button[aria-current]{background:linear-gradient(100deg,#6869f541,#8468eb20);color:#bebaff;box-shadow:inset 3px 0 #9484ff;font-weight:700}
+.rail-title{border-top:1px solid #ffffff14;color:#8491ad;font-size:13px;margin:16px 6px 2px;padding:20px 10px 3px}
+.line-note{padding:16px;background:#34d3990c;color:#82eac2;border:1px solid #5ce2b32e;border-radius:14px;margin-top:auto;font-size:14px}
+.line-note svg{display:block;margin-bottom:9px}
+.line-note small{margin-top:3px;font-size:12px}
+.workspace{min-width:0}
+.db-top,.db-search,.db-heading,.box-title,.db-row,.legend,.metrics button{display:flex;align-items:center}
+.db-top{height:79px;padding:0 clamp(18px,3vw,52px);gap:22px;position:sticky;top:0;z-index:4}
+.db-search{margin-right:auto;padding:0 14px;width:min(48%,480px);gap:10px;color:#95a2c0;background:#0b1122;border:1px solid #ffffff1c;border-radius:12px;min-width:0}
+.db-search:focus-within{border-color:#9484ff}
+.db-search input{font:inherit;font-size:14px;background:none;color:white;min-width:0;flex:1;height:43px;border:0;outline:none}
+.db-search input::placeholder{color:#8998b5}
+.db-search kbd{border:1px solid #ffffff25;padding:1px 7px;border-radius:5px}
+.db-upload{padding:11px 20px;font-size:15px}
+.db-bell{position:relative;width:32px;height:40px}
+.db-bell svg{width:22px;height:22px}
+.db-bell i{position:absolute;top:6px;right:4px;box-shadow:0 0 0 2px #10172a}
+.avatar{border:1px solid #b5a9ff7d;background:#383469;color:#dedaff;text-transform:uppercase;font-weight:700;width:39px;height:39px;border-radius:50%;flex:none}
+.db-pop{position:absolute;right:3%;top:calc(100% - 5px);background:#182139;padding:12px;width:min(300px,94%);box-shadow:0 14px 48px #01031180;border:1px solid #ffffff1c;border-radius:15px;overflow-wrap:anywhere}
+.db-pop h3,.db-pop small{margin:4px 14px;font-size:16px}
+.db-pop small{font-size:13px;margin-bottom:12px}
+.db-content{max-width:1450px;margin:auto;padding:32px clamp(18px,3vw,52px)}
+.db-heading,.box-title{justify-content:space-between;gap:10px}
+.db-heading{margin-bottom:24px;color:#a3b1cb;overflow-wrap:anywhere}
+.db-heading h1{font-size:32px;line-height:1.45;letter-spacing:-.02em;margin:0 0 3px;color:white}
+.db-heading time{font-size:14px;white-space:nowrap}
+.metrics,.db-grid{display:grid;gap:18px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+.metrics button,.db-box{background:linear-gradient(135deg,#161f36,#11192e);border-radius:18px;border:1px solid #b0c6ff1c}
+.metrics button{padding:22px;align-items:start;flex-direction:column;position:relative;gap:6px;font-size:15px;color:#b6c2dd}
+.metrics button:hover{border-color:var(--tone)}
+.metrics button>div:first-of-type{font-size:35px;line-height:1.25;font-weight:750;color:#fff}
+.tile{display:grid;place-items:center;color:var(--tone,#a8a1ff);background:color-mix(in srgb,currentColor 13%,transparent);height:39px;width:39px;border-radius:12px;flex:none}
+.metrics .tile{position:absolute;right:18px;top:21px;width:44px;height:44px}
+.metrics .tile svg{width:23px;height:23px}
+.db-grid{grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);align-items:start}
+.db-box{padding:22px 24px;min-width:0;scroll-margin-top:96px}
+.db-box h2,.db-dialog h2{font-size:19px;margin:0}
+.clear{color:#b2adff;font-size:14px}
+.db-list{margin-top:12px;max-height:490px;overflow:auto}
+.db-row{border-top:1px solid #ffffff10;padding:15px 0;gap:13px;font-size:14px}
+.db-row:last-child{padding-bottom:0}
+.db-row time,.db-row small,.db-note{font-size:12px;color:#95a4c1}
+.db-row time{flex:none}
+.db-item{min-width:0;flex:1}
+.db-item>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-item small{margin-top:3px}
+.db-empty{padding:34px 4px;text-align:center;color:#a8b5ce}
+.ring,.ring>div{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ring{width:168px;height:168px;margin:25px auto}
+.ring>div{width:78%;height:78%;background:#131c31;font-size:32px;flex-direction:column;font-weight:700}
+.ring small{font-size:14px}
+.legend{gap:11px;width:100%;padding:10px 6px;font-size:14px;color:#c9d4ea;border-radius:8px}
+.legend span{border-radius:50%;width:10px;height:10px}
+.legend div{margin-left:auto;font-weight:700}
+.db-note{text-align:right;margin-top:20px}
+.db-note a{text-decoration:underline}
+.db-dialog p{font-size:16px}
+.db-dialog button{width:100%}
+.hamburger{display:none}
+@media(max-width:1150px){
+  #dashboard{grid-template-columns:210px minmax(0,1fr)}
+  .rail{padding-inline:10px}
+  .metrics button{padding:15px;font-size:14px}
+  .metrics .tile{width:34px;height:34px;top:auto;right:14px;bottom:18px}
+  .db-box{padding:17px}
+}
+@media(max-width:970px){
+  #dashboard{display:block}
+  .hamburger{display:flex}
+  .rail{display:none}
+  .drawer .rail{display:flex;position:fixed;inset:0 auto 0 0;width:245px;z-index:8}
+  .shade{position:fixed;inset:0;background:#010511ab;z-index:7}
+}
+@media(max-width:740px){
+  .db-top{height:66px;gap:12px;padding:0 14px}
+  .db-search{flex:1;padding:0 8px;gap:6px}
+  .db-search input{font-size:13px;height:38px}
+  .db-upload span,.db-search kbd{display:none}
+  .db-upload{padding:10px}
+  .avatar{width:34px;height:34px}
+  .db-content{padding:20px 15px}
+  .db-heading{margin-bottom:18px;font-size:14px}
+  .db-heading h1{font-size:27px}
+  .db-heading time,.clear{font-size:12px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px}
+  .metrics button{border-radius:14px;gap:3px}
+  .metrics button>div:first-of-type{font-size:29px}
+  .metrics .tile svg{width:19px;height:19px}
+  .db-grid{grid-template-columns:100%;gap:15px}
+  .db-row{gap:9px;font-size:13px}
+  .db-row time{font-size:11px;max-width:72px;text-align:right}
+  .db-row .tile{width:32px;height:32px}
+  .db-box h2{font-size:17px}
+  .db-note{text-align:center}
+}
