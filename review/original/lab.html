@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoSort / SQL Lab</title>
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="js/lab.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>PhotoSort <span>/</span> SQL Lab</h1>
+<button id="lang"></button><a href="./#/app/admin" id="home"></a>
+</div></header>
+<main class="wrap">
+<div class="tools"><strong>MySQL <span>· photosort / demo</span></strong>
+<button id="sync" class="primary"></button><button id="read"></button><button id="csv" disabled></button></div>
+<div role="status"></div>
+<section id="counts"></section>
+<article hidden>
+<nav></nav>
+<div class="sql"><small>MYSQL &nbsp; / &nbsp; SELECT</small><pre></pre></div>
+<div class="summary"><b></b><span></span></div>
+<div class="scroll" tabindex="0"><table></table></div>
+<footer><button id="prev">←</button><span></span><button id="next">→</button></footer>
+</article>
+</main></body></html>

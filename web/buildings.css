@@ -48,3 +48,12 @@
 .model-actions button{flex:1}
 .floor-list a{padding-block:11px}
 }
+#dashboard .coverage{display:block;min-height:0;padding:18px;margin:0 0 16px;text-align:left;font-size:14px}
+.coverage form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.coverage input{width:100px;padding:10px;color:var(--text);background:var(--paper);border:1px solid var(--edge);border-radius:10px;font:inherit}
+.coverage-result,.coverage details{margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+.coverage-result div:last-child{font-size:13px;color:var(--sub)}
+.coverage progress{display:block;width:100%;height:10px;accent-color:var(--blue);margin:8px 0}
+.coverage summary{color:var(--blue);cursor:pointer}
+.evidence,.coverage-result{max-height:220px;overflow:auto}
+.evidence div{padding-block:8px;border-bottom:1px solid var(--edge)}

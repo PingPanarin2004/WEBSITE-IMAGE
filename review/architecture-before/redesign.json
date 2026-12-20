@@ -1,0 +1,30 @@
+﻿[
+    {
+        "file":  "index.html",
+        "hash":  "0029E45C4A35FF88DA41AE4A530382CAA73F448C55EB2FE9437D1D089C7D3AB1"
+    },
+    {
+        "file":  "lab.html",
+        "hash":  "1DEE31AA4C84B8046460C4D4156DB6A16EF6307CDC2BF7B05DE0A7B77D8C1524"
+    },
+    {
+        "file":  "js/main.js",
+        "hash":  "F892607EABAF1BD972319EFF2074CD272A11C0AA24E4A91152F93DE8ABB42829"
+    },
+    {
+        "file":  "js/city.js",
+        "hash":  "5A04BBA043AE16FD3D73B528621A3DD20A1939D24B397992A64371158EAC17FC"
+    },
+    {
+        "file":  "js/tower-scene.js",
+        "hash":  "B0A83C431B75C76237966D2DC2633D1F0C6D6C345908051A19217CED595AF535"
+    },
+    {
+        "file":  "js/atrium.js",
+        "hash":  "689C9F2F300FA8FACFFEA794AF645B6D35ACD5670131433B72F202721C5E30AF"
+    },
+    {
+        "file":  "studio.css",
+        "hash":  "296FE61F1FFD4A222886F7CCEDA2329DBCEFCD5FE4D4C57513C8AD47D317EBE6"
+    }
+]

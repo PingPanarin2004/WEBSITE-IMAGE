@@ -1,0 +1,5 @@
+(async()=>{const b=await require(process.env.PW).chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{
+const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',console.error);p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,600))});p.setDefaultTimeout(5000);
+const snap=async name=>{await p.waitForTimeout(650);await p.screenshot({path:'review/'+name+'-arch.png'});console.log(name,await p.locator('canvas').count(),await p.locator('.tower-photo').count())}
+await p.goto('http://localhost/photosort/#/');await p.waitForSelector('#city canvas');await p.waitForTimeout(2650);await p.click('#rotate');await snap('hero');await p.click('#explode');await snap('floors');await p.click('#explode');await p.setViewportSize({width:390,height:844});await snap('mobile');await p.setViewportSize({width:1440,height:900});await p.evaluate(()=>document.documentElement.dataset.theme='light');await snap('light');await p.goto('http://localhost/photosort/#/login');await snap('login')
+}finally{await b.close()}})()

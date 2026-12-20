@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="vendor/thai.ttf" as="font" type="font/ttf" crossorigin>
+<title>PhotoSort | Commissioning</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="upload.css">
+<link rel="stylesheet" href="browse.css">
+<link rel="stylesheet" href="buildings.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="js/theme.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="demo" hidden></div>
+<header><nav>
+<a class="brand" href="#/"><svg viewBox="0 0 40 40"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#6266ff"/><stop offset="1" stop-color="#ad82ff"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#g)"/><path d="m8 16 12-7 12 7-12 7z" fill="white"/><path d="m9 21 11 6 11-6M9 26l11 6 11-6" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>PhotoSort</a>
+<a class="info" href="#/guide"></a><a class="info" href="#/help"></a>
+<button id="lang"></button><a class="login" href="#/login"></a><a class="primary" href="#/signup"></a><button id="menu" aria-expanded="false">☰</button>
+</nav></header>
+<main id="home">
+<section>
+<div class="chapters"><article>
+<div class="pill"></div>
+<h1></h1>
+<p></p>
+<div class="actions"><a class="primary" href="#/signup"></a><a href="#/login"></a>
+<button id="line-open" aria-haspopup="dialog" aria-controls="line-dialog"><img src="line-qr.png" alt="" width="48" height="48"><span>LINE</span></button></div>
+<div class="checks"></div>
+</article><div id="story"></div></div>
+<div class="visual">
+<img class="tower-photo" src="one-bangkok.jpg" alt="One Bangkok" fetchpriority="high">
+<div id="city"></div>
+
+<div class="controls"><button id="view-mode"></button><button id="explode" aria-pressed="false"></button><button id="rotate"></button></div>
+</div>
+</section>
+
+</main>
+<main id="privacy" hidden></main>
+<main id="signin" hidden>
+  <div class="skyline">
+    <div id="login-city"><img class="tower-photo" src="one-bangkok.jpg" alt="One Bangkok"></div>
+    <div class="slogan"></div>
+  </div>
+  <div id="panel"></div>
+</main>
+<main id="welcome" hidden></main>
+<main id="dashboard" hidden></main>
+<main id="missing" hidden></main>
+<footer><a href="#/privacy"></a></footer>
+<dialog><h2></h2><div></div><a href="#/" class="primary"></a></dialog>
+<dialog id="line-dialog" aria-labelledby="line-title">
+  <h2 id="line-title"></h2>
+  <img src="line-qr.png" alt="LINE QR Code" width="485" height="478">
+  <form method="dialog"><button class="primary" autofocus></button></form>
+</dialog>
+</body></html>

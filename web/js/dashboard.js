@@ -197,7 +197,7 @@ export async function dashboardPage(root,t,sharedIcon,signal,page){
     explorer.className='db-content buildings';
     $('.workspace').append(explorer);
     import('./buildings.js').then(({buildingsPage})=>{
-      if(!signal.aborted)buildingsPage(explorer,photos,t,icon,signal,input);
+      if(!signal.aborted)buildingsPage(explorer,photos,t,icon,signal,input,user.id);
     }).catch(()=>{explorer.textContent=t('โหลดแบบจำลองไม่ได้ กรุณารีเฟรชหน้าเว็บ','Unable to load buildings. Reload the page.')});
   }
   const drawer=open=>{

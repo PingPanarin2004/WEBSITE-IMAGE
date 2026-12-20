@@ -1,5 +1,5 @@
-$ErrorActionPreference = 'Stop'
-$xampp = 'C:\xampp'
+﻿$ErrorActionPreference = 'Stop'
+$xampp = 'E:\5555'
 $public = Join-Path $PSScriptRoot 'web'
 $site = Join-Path $xampp 'htdocs\photosort'
 if (!(Test-Path -LiteralPath $site)) {
@@ -17,8 +17,8 @@ function Start-PhotoSortService($binary, $arguments) {
         Start-Process -FilePath $exe -WorkingDirectory $xampp -ArgumentList $arguments -WindowStyle Hidden
     }
 }
-Start-PhotoSortService 'apache\bin\httpd.exe' '-f C:/xampp/apache/conf/httpd.conf'
-Start-PhotoSortService 'mysql\bin\mysqld.exe' '--defaults-file=C:/xampp/mysql/bin/my.ini --standalone'
+Start-PhotoSortService 'apache\bin\httpd.exe' '-f E:/5555/apache/conf/httpd.conf'
+Start-PhotoSortService 'mysql\bin\mysqld.exe' '--defaults-file=E:/5555/mysql/bin/my.ini --standalone'
 
 $url = 'http://127.0.0.1/photosort/'
 for ($attempt = 0; $attempt -lt 20; $attempt++) {
@@ -32,3 +32,4 @@ if ($attempt -eq 20) { throw "Check Apache on port 80 and $url" }
 Write-Host "PhotoSort ready at $url"
 & "$xampp\php\php.exe" "$PSScriptRoot\setup-mysql.php"
 if ($LASTEXITCODE -ne 0) { throw 'MySQL setup failed. The landing page still works.' }
+

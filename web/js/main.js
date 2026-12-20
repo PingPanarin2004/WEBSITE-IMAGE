@@ -5,7 +5,7 @@ import {signupPage} from './signup.js';
 import {forgotPage} from './forgot.js';
 import {welcomePage,missingPage} from './welcome.js';
 import {dashboardPage} from './dashboard.js';
-import {initCity} from './city.js';
+
 
 const $ = s => document.querySelector(s);
 const shapes = {
@@ -33,18 +33,34 @@ function render(){
   $('#menu').ariaLabel=t('เมนู','Menu');
   for(const el of document.querySelectorAll('[href="#/login"]')) el.textContent=t('เข้าสู่ระบบ','Sign in');
   fill('nav .primary',t('เริ่มใช้งานฟรี','Get started free'));
-  fill('.pill',icon('sparkle')+t('ระบบจัดรูปงาน Commissioning ระบบไฟอาคาร','Electrical commissioning photo organizer'));
-  fill('#home h1',t('ทุกชั้น ทุกรูป<span>เข้าที่ของมันเอง</span>','Every floor.<span>Every photo in place.</span>'));
+  fill('.pill','<img src="one-bangkok.png" alt="One Bangkok">');
+  fill('#home h1',t('ระบบคัดแยกและจัดเก็บ<br>รูปภาพผลการทดสอบ<span>อุปกรณ์อัตโนมัติ</span>','Automatic sorting and storage<span>of equipment test photos</span>'));
   fill('#home p',t('PhotoSort อ่านรหัสจากชื่อไฟล์ แล้วจัดรูปทดสอบระบบไฟฟ้าและแสงสว่างเข้าตามอาคาร ชั้น และหมวดหมู่ให้โดยอัตโนมัติ','PhotoSort reads filename codes and automatically files electrical and lighting test photos by building, floor and category.'));
   fill('.actions .primary',t('สร้างบัญชีฟรี','Create free account')+icon('arrow'));
+  $('#line-open').title=$('#line-open').ariaLabel=t('ขยาย QR Code สำหรับ LINE','Enlarge LINE QR code');
+  fill('#line-title',t('สแกนด้วย LINE','Scan with LINE'));
+  fill('#line-dialog button',t('ปิด','Close'));
   fill('.checks',[t('ใช้ได้ทั้งเว็บและ LINE','Web and LINE'),t('ตั้งรหัสผ่านเองได้','Your own password')].map(x=>'<span>'+icon('check')+x+'</span>').join('')+'<a href="#/privacy">'+icon('check')+t('ข้อมูลตาม PDPA','PDPA information')+'</a>');
   fill('footer a',t('นโยบายความเป็นส่วนตัว','Privacy policy'));
   fill('#explode',icon('layers')+t('แยกชั้นอาคาร','Explode floors'));
   fill('#rotate',icon('rotate')+t('หมุนอัตโนมัติ','Auto-rotate'));
-  fill('strong','<i></i>'+t('กำลังคัดแยก','Sorting photos')+'<b>•••</b>');
+  fill('#story',`
+    <article><small>02　/　FLOORS</small><h2>${t('จากอาคาร<br>ถึงแต่ละชั้น','Floor by floor')}</h2>
+    <p>${t('รหัสในชื่อไฟล์ช่วยระบุอาคารและชั้น เพื่อเปิดดูภาพทดสอบในพื้นที่เดียวกันได้ทันที','Filename codes bring test photos from the same building and floor together.')}</p></article>
+    <article><small>03　/　INDEX CODE</small><h2>${t('แยกชั้นให้เห็น<br>ถึงอุปกรณ์','Down to each device')}</h2>
+    <p>Building → Floor → Equipment → Index Code</p>
+    <div id="feed"><strong></strong><div id="files"></div></div></article>
+    <article><small>04　/　GALLERY</small><h2>${t('ภาพงานระบบ<br>แยกตามหมวด','One gallery.<br>Three categories.')}</h2>
+    <div id="stats">${['Graphic','Onsite','IVIVA'].map((cat,i)=>`<figure><svg viewBox="0 0 120 95" aria-hidden="true">${[
+    '<path d="M12 15H108V80H12ZM44 15V52H80V15M12 60H44M80 65H108M24 30H34M92 30H102M60 52V80"/><path stroke="#fac580" d="M28 35V57H57V30H95"/>',
+    '<path d="M24 10H96V85H24ZM60 10V85M31 19H52V31H31ZM68 19H89V31H68ZM51 47V59M69 47V59M29 71H54M66 71H91M29 76H54M66 76H91"/><circle fill="#ffd397" cx="41" cy="42" r="3"/>',
+    '<path d="M12 15H108V80H12ZM12 28H108M39 28V80M20 39H30M20 49H30M20 59H30M49 69H99"/><path stroke="#8ee3ce" d="M48 58L59 46L67 53L79 37L90 48L99 42"/>'
+    ][i]}</svg>${cat}</figure>`).join('')}</div></article>
+    <article><small>05　/　PHOTOSORT AI</small><h2>${t('จัดการทุกภาพ<br>ในอาคารของคุณ','Your building.<br>Every photo.')}</h2>
+    <a class="primary" href="#/login">${t('เข้าสู่ระบบ','Sign in')}${icon('arrow')}</a></article>`);
+  fill('#feed strong',t('ตัวอย่างการจัดหมวดหมู่','Classification examples'));
   fill('#files',[['002-026-CR33.jpg','O02 / Floor 26','IVIVA'],['002-008-ZN04.jpg','O02','Graphic'],['CUP-002-0007.jpg','ABB CUB / Relay 6','Onsite']].map(([file,path,cat])=>
     `<div><em>${icon('image')}</em><div>${file}<small>→ &nbsp;${path}</small></div><label>${cat}</label></div>`).join(''));
-  fill('#stats',[[701,'image',t('รูปทดสอบ','Test photos')],['98.6%','target',t('คัดแยกถูกต้อง','Correctly sorted')],[3,'folder',t('หมวดหมู่รูปภาพ','Photo categories')]].map(([n,k,s])=>`<div><em>${icon(k)}</em><div>${n}<small>${s}</small></div></div>`).join(''));
   route();
 }
 let lastPage='';
@@ -54,6 +70,7 @@ function route(){
   $('#menu').ariaExpanded='false';
   const page=location.hash && !location.hash.startsWith('#/')?'404':location.hash.slice(2).split('?')[0];
   const modal=$('dialog');
+  $('#line-dialog').close();
   const privacy=page==='privacy';
   const login=page==='login';
   const signup=page==='signup';
@@ -115,9 +132,32 @@ function route(){
   modal.showModal();
 }
 $('dialog').oncancel=()=>location.hash='/';
+$('#line-open').onclick=()=>$('#line-dialog').showModal();
 window.onhashchange=route;
 window.addEventListener('photosort:language-reset',()=>{en=false;render()});
 $('#lang').onclick=()=>{en=!en;localStorage.setItem('ps.lang',en?'en':'th');render()};
 $('#menu').onclick=()=>$('#menu').ariaExpanded=String($('nav').classList.toggle('open'));
 render();
-initCity($('#city'),$('#explode'),$('#rotate'));
+// Keep the initial form and text independent of the WebGL module.
+const cityObserver=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  cityObserver.disconnect();
+  import('./atrium.js').then(({initCity})=>initCity($('#city'),$('#explode'),$('#rotate')));
+});
+cityObserver.observe($('#city'));
+
+// Display the existing dashboard totals without changing their accessible value.
+const totals=new MutationObserver(records=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(const record of records)for(const node of record.addedNodes){
+    if(node.nodeType!==1)continue;
+    for(const item of node.querySelectorAll('.metrics button>div:first-of-type')){
+      const n=Number(item.textContent);
+      if(Number.isInteger(n)&&n>0){
+        item.style.setProperty('--total',n);
+        item.classList.add('count-in');
+      }
+    }
+  }
+});
+totals.observe($('#dashboard'),{childList:true,subtree:true});

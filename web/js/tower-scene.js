@@ -32,9 +32,9 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
   controls.minZoom=.4;controls.maxZoom=6;
   controls.maxPolarAngle=Math.PI*.485;controls.minPolarAngle=.23;
   controls.zoomToCursor=true;
-  const key=new T.DirectionalLight(0xd7eaff,2.2);
+  const key=new T.DirectionalLight(0xffebce,2.45);
   key.position.set(-5,12,7);
-  scene.add(key,new T.HemisphereLight(0xf0f4ff,0x526cc7,1.65));
+  scene.add(key,new T.HemisphereLight(0xf0f4ff,0x51657c,1.8));
   const cube=new T.BoxGeometry(1,1,1);
   const assets=new Set([cube]);
   const palette=new Map();
@@ -56,14 +56,14 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
   assets.add(grid.material);assets.add(grid.geometry);scene.add(grid);
   const site=new T.Group();scene.add(site);
   const targets=[],towers=[];
-  const mint=new T.MeshBasicMaterial({color:0x63ffcf});
+  const mint=new T.MeshBasicMaterial({color:0x72dfff});
   const focus=new T.MeshBasicMaterial({color:0xffdf91});
   assets.add(mint);assets.add(focus);
   function makeTower(b,i){
     const group=new T.Group();
     site.add(group);
     const [x,z,w,d,hue]=[
-      [0,-2.2,3.5,3.1,235],[-5,1.3,3.25,3.45,209],[5.8,1.1,4.1,2.95,262]
+      [0,-2.2,3.5,3.1,205],[-5,1.3,3.25,3.45,222],[5.8,1.1,4.1,2.95,184]
     ][i]||[(i-3)*5-5,-8,3,3,220+i*11];
     group.position.set(x,0,z);
     const label=document.createElement('button');
@@ -76,7 +76,7 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
     const top=material('hsl('+hue+',45%,45%)');
     const walls=Array.from({length:7},(_,j)=>{
       const map=facade(hue,j===6,j);
-      const wall=new T.MeshLambertMaterial({map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:j===6?.82:.23});
+      const wall=new T.MeshStandardMaterial({roughness:.32,metalness:.18,map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:j===6?.82:.23});
       assets.add(map);assets.add(wall);
       return [wall,wall,j===6?mint:top,shell,wall,wall];
     });
@@ -127,7 +127,7 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
     }
   }
   function layout(){
-    const pitch=.38+.24*amount;
+    const pitch=.38+.32*amount;
     let highest=0;
     for(const tower of towers){
       if(!tower.group.visible)continue;
@@ -148,7 +148,7 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
     render();
   }
   function resize(){
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,host.clientWidth<640?1.25:1.65));
     renderer.setSize(host.clientWidth,host.clientHeight,false);
     layout();
   }
@@ -160,7 +160,11 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
     }
     render();
   }
+  let focusFrame=0;
+  function stopFocus(){cancelAnimationFrame(focusFrame)}
+  controls.addEventListener('start',stopFocus);
   function select(b){
+    stopFocus();
     selected=b;highlight(null);
     for(const tower of towers){
       tower.group.visible=!b||tower.b===b;
@@ -170,6 +174,16 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
     controls.target.set(0,0,0);
     camera.position.set(16,14,32);camera.zoom=1;
     layout();
+    if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const start=performance.now();
+    function focusTower(now){
+      if(disposed)return;
+      const u=Math.min(1,(now-start)/420);
+      camera.zoom=1+.09*u*u*(3-2*u);
+      camera.updateProjectionMatrix();render();
+      if(u<1)focusFrame=requestAnimationFrame(focusTower);
+    }
+    focusFrame=requestAnimationFrame(focusTower);
   }
   function explode(value){
     goal=Number(value);
@@ -217,10 +231,11 @@ export function createScene(host,buildings,signal,onHover,onOpen,onSelect,t){
   observer.observe(host);
   controls.addEventListener('change',render);
   signal.addEventListener('abort',()=>{
-    disposed=true;cancelAnimationFrame(raf);observer.disconnect();
+    disposed=true;stopFocus();cancelAnimationFrame(raf);observer.disconnect();
     controls.dispose();assets.forEach(a=>a.dispose());renderer.dispose();
   },{once:true});
   return {select,explode,highlight,zoom(factor){
+    stopFocus();
     camera.zoom=T.MathUtils.clamp(camera.zoom*factor,controls.minZoom,controls.maxZoom);
     camera.updateProjectionMatrix();render();
   }};

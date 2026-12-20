@@ -1,7 +1,7 @@
 import {OrthographicCamera, Vector3} from '../vendor/three/three.module.min.js';
 
 // Project the tower faces with Three.js and paint back to front, including on PCs without WebGL.
-export function initCity(host,explode,rotate){
+export function fallbackCity(host,explode,rotate){
   const canvas=document.createElement('canvas');
   host.append(canvas);
   const ctx=canvas.getContext('2d');
@@ -14,7 +14,7 @@ export function initCity(host,explode,rotate){
   rotate.ariaPressed=String(!matchMedia('(prefers-reduced-motion: reduce)').matches);
   for(const button of [explode,rotate])button.onclick=()=>{
     button.ariaPressed=String(button.ariaPressed!=='true');
-    requestAnimationFrame(frame);
+    last=0; wake();
   };
   function project(x,y,z){
     v.set(x,y,z).project(camera);
@@ -101,9 +101,13 @@ export function initCity(host,explode,rotate){
     towers.sort((a,b)=>depth(a)-depth(b)).forEach(tower);
   }
   canvas.width=1400;canvas.height=1200;
+  let raf;
   function loop(now){
+    raf=0; if(!host.offsetWidth||document.hidden)return;
     if(host.offsetWidth && (!last||rotate.ariaPressed==='true'||gap!==(explode.ariaPressed==='true'?5:0)))frame(now);
-    requestAnimationFrame(loop);
+    if(rotate.ariaPressed==="true"||gap!==(explode.ariaPressed==="true"?5:0))wake();
   }
-  requestAnimationFrame(loop);
+  function wake(){if(!raf)raf=requestAnimationFrame(loop)}
+  new ResizeObserver(wake).observe(host);
+  document.addEventListener("visibilitychange",wake);wake();
 }

@@ -63,3 +63,14 @@
 .queue-row input,.queue-row select{font-size:13px}
 .upload-page .db-heading{margin-bottom:14px}
 }
+#choose-zip{border:1px solid var(--blue);color:var(--blue);border-radius:12px}
+.vision-note{font-size:13px;color:var(--sub);margin:14px 0}
+.batch-report{padding:16px;border-radius:14px;background:var(--surface);color:var(--blue);line-height:1.8}
+.queue-row.flagged select{border-color:#d89b42}
+#dashboard .queue-row.flagged small{color:var(--text)}
+.teach{margin-bottom:16px;padding:14px 18px;background:var(--surface);border:1px solid var(--edge);border-radius:16px}
+.teach summary{cursor:pointer;color:var(--blue)}
+.teach p{font-size:14px;max-width:none;margin-block:10px;color:var(--sub)}
+.teach .pick-actions{justify-content:flex-start}
+.teach button{border:1px solid var(--edge);background:var(--paper);color:var(--text);border-radius:12px}
+.teach [role=status]{overflow-wrap:anywhere}
